@@ -14,7 +14,7 @@
 </p>
 
 Projet réalisé dans le cadre du **Sprint 17 « Automatisation »**. Deux rôles Ansible
-distincts (`mysql`, `prestashop`), orchestrés par un unique playbook, déployent et
+distincts (`mysql`, `prestashop`), orchestrés par un unique playbook, déploient et
 configurent l'ensemble du stack sur une machine cible — du paquet système au virtual host.
 
 ### ✨ Points forts
@@ -66,10 +66,10 @@ exam_avriln/
 ├── install_prestashop.yaml     # playbook d'orchestration (mysql puis prestashop)
 ├── inventaire.yaml             # inventaire : groupe "production"
 ├── group_vars/
-│   ├── all.yaml                # variables communes à tous les hôtes
+│   ├── all.yaml.template       # modèle des secrets (à copier en all.yaml, puis chiffrer Vault)
 │   └── production.yaml         # connexion SSH / sudo du groupe production
 ├── host_vars/
-│   └── serveurproduction1.liora.fr.yaml   # ansible_host (IP) de la cible
+│   └── serveurproduction1.liora.fr.yaml.template   # modèle (copier puis renseigner l'IP)
 └── roles/
     ├── mysql/                  # installe MySQL, crée la base et les utilisateurs
     └── prestashop/             # installe nginx + PHP et déploie PrestaShop
@@ -219,4 +219,4 @@ hôte `localhost`).
 ## Auteur
 
 Nathalie Iara Avril — pour Liora.
-`Nathalie.iara.avril@gmail.com`
+[@Datiara](https://github.com/Datiara)

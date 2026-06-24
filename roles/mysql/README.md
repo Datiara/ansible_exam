@@ -77,4 +77,4 @@ BSD
 Author Information
 ------------------
 
-Nathalie Iara Avril — pour Liora. `Nathalie.iara.avril@gmail.com`
+Nathalie Iara Avril — pour Liora. [@Datiara](https://github.com/Datiara)
