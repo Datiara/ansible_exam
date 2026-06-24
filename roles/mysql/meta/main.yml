@@ -1,0 +1,23 @@
+galaxy_info:
+  author: Nathalie Iara Avril
+  description: >-
+    Installe et configure un serveur MySQL : création de la base de données et
+    d'un utilisateur applicatif dédié pour une boutique PrestaShop.
+  company: Liora
+  license: MIT
+  min_ansible_version: "2.15"
+
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+
+  galaxy_tags:
+    - database
+    - mysql
+    - prestashop
+    - ecommerce
+
+# Collections requises par le rôle (voir requirements.yml à la racine)
+dependencies: []

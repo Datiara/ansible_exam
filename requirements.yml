@@ -1,0 +1,5 @@
+---
+# Collections requises par les rôles (mysql)
+# Installation : ansible-galaxy collection install -r requirements.yml
+collections:
+  - name: community.mysql

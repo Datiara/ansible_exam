@@ -1,0 +1,306 @@
+
+PLAY [production] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 24 June 2026  11:46:20 +0000 (0:00:00.031)       0:00:00.031 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Installation de mysql-server] ****************************
+Wednesday 24 June 2026  11:46:22 +0000 (0:00:02.228)       0:00:02.259 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Démarrer MySQL] ******************************************
+Wednesday 24 June 2026  11:46:24 +0000 (0:00:01.342)       0:00:03.602 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Installation des dépendances] ****************************
+Wednesday 24 June 2026  11:46:25 +0000 (0:00:00.871)       0:00:04.473 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Tester la connexion root avec mot de passe] **************
+Wednesday 24 June 2026  11:46:26 +0000 (0:00:01.145)       0:00:05.618 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Initialiser le mot de passe root si nécessaire] **********
+Wednesday 24 June 2026  11:46:27 +0000 (0:00:00.705)       0:00:06.324 ******** 
+skipping: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Création de la base de données prestashop] ***************
+Wednesday 24 June 2026  11:46:27 +0000 (0:00:00.027)       0:00:06.352 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Création d'un utilisateur prestashop avec droits sur la base prestashop] ***
+Wednesday 24 June 2026  11:46:27 +0000 (0:00:00.625)       0:00:06.977 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Installation de php] ***************************
+Wednesday 24 June 2026  11:46:28 +0000 (0:00:00.661)       0:00:07.638 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Installation de nginx] *************************
+Wednesday 24 June 2026  11:46:29 +0000 (0:00:01.159)       0:00:08.797 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Suppression de la page index.html par défaut de nginx] ***
+Wednesday 24 June 2026  11:46:30 +0000 (0:00:01.140)       0:00:09.937 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Création du répertoire d'installation] *********
+Wednesday 24 June 2026  11:46:31 +0000 (0:00:00.561)       0:00:10.499 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Installation de unzip] *************************
+Wednesday 24 June 2026  11:46:31 +0000 (0:00:00.424)       0:00:10.923 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Extraction de l'archive dans le répertoire d'installation] ***
+Wednesday 24 June 2026  11:46:33 +0000 (0:00:02.070)       0:00:12.994 ******** 
+skipping: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Attribution des droits à www-data sur le répertoire d'installation] ***
+Wednesday 24 June 2026  11:46:33 +0000 (0:00:00.098)       0:00:13.093 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : include_tasks] **********************************************
+Wednesday 24 June 2026  11:46:37 +0000 (0:00:04.117)       0:00:17.211 ******** 
+included: /home/liora/exam_avriln/roles/prestashop/tasks/nginx.yaml for serveurproduction1.liora.fr
+
+TASK [prestashop : Nginx - Détermination de l'emplacement du socket PHP FPM] ***
+Wednesday 24 June 2026  11:46:37 +0000 (0:00:00.030)       0:00:17.242 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Démarrage du service php8.5] ************************
+Wednesday 24 June 2026  11:46:38 +0000 (0:00:00.588)       0:00:17.830 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Démarrage du service nginx] *************************
+Wednesday 24 June 2026  11:46:39 +0000 (0:00:00.611)       0:00:18.442 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Copie le fichier de configuration de l'hôte virtuel] ***
+Wednesday 24 June 2026  11:46:39 +0000 (0:00:00.604)       0:00:19.046 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Redémarrage] ****************************************
+Wednesday 24 June 2026  11:46:40 +0000 (0:00:00.962)       0:00:20.008 ******** 
+changed: [serveurproduction1.liora.fr]
+
+PLAY RECAP *********************************************************************
+serveurproduction1.liora.fr : ok=19   changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+
+TASKS RECAP ********************************************************************
+Wednesday 24 June 2026  11:46:41 +0000 (0:00:00.720)       0:00:20.728 ******** 
+=============================================================================== 
+prestashop : Prestashop - Attribution des droits à www-data sur le répertoire d'installation --- 4.12s
+Gathering Facts --------------------------------------------------------- 2.23s
+prestashop : Prestashop - Installation de unzip ------------------------- 2.07s
+mysql : MySQL - Installation de mysql-server ---------------------------- 1.34s
+prestashop : Prestashop - Installation de php --------------------------- 1.16s
+mysql : MySQL - Installation des dépendances ---------------------------- 1.15s
+prestashop : Prestashop - Installation de nginx ------------------------- 1.14s
+prestashop : Nginx - Copie le fichier de configuration de l'hôte virtuel --- 0.96s
+mysql : MySQL - Démarrer MySQL ------------------------------------------ 0.87s
+prestashop : Nginx - Redémarrage ---------------------------------------- 0.72s
+mysql : MySQL - Tester la connexion root avec mot de passe -------------- 0.71s
+mysql : MySQL - Création d'un utilisateur prestashop avec droits sur la base prestashop --- 0.66s
+mysql : MySQL - Création de la base de données prestashop --------------- 0.63s
+prestashop : Nginx - Démarrage du service php8.5 ------------------------ 0.61s
+prestashop : Nginx - Démarrage du service nginx ------------------------- 0.60s
+prestashop : Nginx - Détermination de l'emplacement du socket PHP FPM --- 0.59s
+prestashop : Prestashop - Suppression de la page index.html par défaut de nginx --- 0.56s
+prestashop : Prestashop - Création du répertoire d'installation --------- 0.42s
+prestashop : Prestashop - Extraction de l'archive dans le répertoire d'installation --- 0.10s
+prestashop : include_tasks ---------------------------------------------- 0.03s
+
+PLAY [production] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 24 June 2026  11:46:53 +0000 (0:00:00.030)       0:00:00.030 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Installation de mysql-server] ****************************
+Wednesday 24 June 2026  11:46:55 +0000 (0:00:02.362)       0:00:02.392 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Démarrer MySQL] ******************************************
+Wednesday 24 June 2026  11:46:57 +0000 (0:00:01.402)       0:00:03.794 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Installation des dépendances] ****************************
+Wednesday 24 June 2026  11:46:58 +0000 (0:00:00.858)       0:00:04.653 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Tester la connexion root avec mot de passe] **************
+Wednesday 24 June 2026  11:46:59 +0000 (0:00:01.163)       0:00:05.816 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Initialiser le mot de passe root si nécessaire] **********
+Wednesday 24 June 2026  11:47:00 +0000 (0:00:00.846)       0:00:06.662 ******** 
+skipping: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Création de la base de données prestashop] ***************
+Wednesday 24 June 2026  11:47:00 +0000 (0:00:00.045)       0:00:06.708 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [mysql : MySQL - Création d'un utilisateur prestashop avec droits sur la base prestashop] ***
+Wednesday 24 June 2026  11:47:00 +0000 (0:00:00.630)       0:00:07.339 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [MySQL - Vérifier si le service MySQL est en cours d'exécution] ***********
+Wednesday 24 June 2026  11:47:01 +0000 (0:00:00.857)       0:00:08.197 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [MySQL - Afficher le statut du service MySQL] *****************************
+Wednesday 24 June 2026  11:47:02 +0000 (0:00:00.956)       0:00:09.153 ******** 
+ok: [serveurproduction1.liora.fr] => {
+    "msg": "MySQL est en cours d'exécution : True"
+}
+
+TASK [MySQL - Vérifier si la base de données PrestaShop existe] ****************
+Wednesday 24 June 2026  11:47:02 +0000 (0:00:00.030)       0:00:09.184 ******** 
+changed: [serveurproduction1.liora.fr]
+
+TASK [MySQL - Afficher le résultat de la vérification de la base de données PrestaShop] ***
+Wednesday 24 June 2026  11:47:03 +0000 (0:00:00.616)       0:00:09.801 ******** 
+ok: [serveurproduction1.liora.fr] => {
+    "msg": "La base de données PrestaShop existe : True"
+}
+
+PLAY RECAP *********************************************************************
+serveurproduction1.liora.fr : ok=11   changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+TASKS RECAP ********************************************************************
+Wednesday 24 June 2026  11:47:03 +0000 (0:00:00.030)       0:00:09.831 ******** 
+=============================================================================== 
+Gathering Facts --------------------------------------------------------- 2.36s
+mysql : MySQL - Installation de mysql-server ---------------------------- 1.40s
+mysql : MySQL - Installation des dépendances ---------------------------- 1.16s
+MySQL - Vérifier si le service MySQL est en cours d'exécution ----------- 0.96s
+mysql : MySQL - Démarrer MySQL ------------------------------------------ 0.86s
+mysql : MySQL - Création d'un utilisateur prestashop avec droits sur la base prestashop --- 0.86s
+mysql : MySQL - Tester la connexion root avec mot de passe -------------- 0.85s
+mysql : MySQL - Création de la base de données prestashop --------------- 0.63s
+MySQL - Vérifier si la base de données PrestaShop existe ---------------- 0.62s
+mysql : MySQL - Initialiser le mot de passe root si nécessaire ---------- 0.05s
+MySQL - Afficher le statut du service MySQL ----------------------------- 0.03s
+MySQL - Afficher le résultat de la vérification de la base de données PrestaShop --- 0.03s
+
+PLAY [production] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 24 June 2026  11:47:13 +0000 (0:00:00.030)       0:00:00.030 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Installation de php] ***************************
+Wednesday 24 June 2026  11:47:14 +0000 (0:00:01.339)       0:00:01.369 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Installation de nginx] *************************
+Wednesday 24 June 2026  11:47:15 +0000 (0:00:01.321)       0:00:02.691 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Suppression de la page index.html par défaut de nginx] ***
+Wednesday 24 June 2026  11:47:16 +0000 (0:00:01.141)       0:00:03.832 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Création du répertoire d'installation] *********
+Wednesday 24 June 2026  11:47:17 +0000 (0:00:00.559)       0:00:04.392 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Installation de unzip] *************************
+Wednesday 24 June 2026  11:47:17 +0000 (0:00:00.424)       0:00:04.816 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Extraction de l'archive dans le répertoire d'installation] ***
+Wednesday 24 June 2026  11:47:19 +0000 (0:00:02.050)       0:00:06.867 ******** 
+skipping: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Prestashop - Attribution des droits à www-data sur le répertoire d'installation] ***
+Wednesday 24 June 2026  11:47:20 +0000 (0:00:00.098)       0:00:06.966 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : include_tasks] **********************************************
+Wednesday 24 June 2026  11:47:22 +0000 (0:00:02.110)       0:00:09.077 ******** 
+included: /home/liora/exam_avriln/roles/prestashop/tasks/nginx.yaml for serveurproduction1.liora.fr
+
+TASK [prestashop : Nginx - Détermination de l'emplacement du socket PHP FPM] ***
+Wednesday 24 June 2026  11:47:22 +0000 (0:00:00.032)       0:00:09.109 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Démarrage du service php8.5] ************************
+Wednesday 24 June 2026  11:47:22 +0000 (0:00:00.574)       0:00:09.684 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Démarrage du service nginx] *************************
+Wednesday 24 June 2026  11:47:23 +0000 (0:00:00.865)       0:00:10.549 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Copie le fichier de configuration de l'hôte virtuel] ***
+Wednesday 24 June 2026  11:47:24 +0000 (0:00:00.610)       0:00:11.160 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [prestashop : Nginx - Redémarrage] ****************************************
+Wednesday 24 June 2026  11:47:25 +0000 (0:00:00.911)       0:00:12.071 ******** 
+changed: [serveurproduction1.liora.fr]
+
+TASK [Prestashop - Vérifier si le répertoire d'installation de PrestaShop existe] ***
+Wednesday 24 June 2026  11:47:25 +0000 (0:00:00.726)       0:00:12.797 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [Prestashop - Vérifier si le fichier index.php existe] ********************
+Wednesday 24 June 2026  11:47:26 +0000 (0:00:00.428)       0:00:13.226 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [Prestashop - Afficher le résultat de la vérification de l'installation de PrestaShop] ***
+Wednesday 24 June 2026  11:47:26 +0000 (0:00:00.432)       0:00:13.658 ******** 
+ok: [serveurproduction1.liora.fr] => {
+    "msg": "PrestaShop est installé"
+}
+
+TASK [Prestashop - Affirmer que index.php existe] ******************************
+Wednesday 24 June 2026  11:47:26 +0000 (0:00:00.027)       0:00:13.685 ******** 
+ok: [serveurproduction1.liora.fr] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Prestashop - Vérifier la réponse HTTP] ***********************************
+Wednesday 24 June 2026  11:47:26 +0000 (0:00:00.030)       0:00:13.716 ******** 
+ok: [serveurproduction1.liora.fr]
+
+TASK [Prestashop - Vérifier que la page PrestaShop répond] *********************
+Wednesday 24 June 2026  11:47:27 +0000 (0:00:00.679)       0:00:14.395 ******** 
+ok: [serveurproduction1.liora.fr] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+serveurproduction1.liora.fr : ok=19   changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+TASKS RECAP ********************************************************************
+Wednesday 24 June 2026  11:47:27 +0000 (0:00:00.025)       0:00:14.421 ******** 
+=============================================================================== 
+prestashop : Prestashop - Attribution des droits à www-data sur le répertoire d'installation --- 2.11s
+prestashop : Prestashop - Installation de unzip ------------------------- 2.05s
+Gathering Facts --------------------------------------------------------- 1.34s
+prestashop : Prestashop - Installation de php --------------------------- 1.32s
+prestashop : Prestashop - Installation de nginx ------------------------- 1.14s
+prestashop : Nginx - Copie le fichier de configuration de l'hôte virtuel --- 0.91s
+prestashop : Nginx - Démarrage du service php8.5 ------------------------ 0.87s
+prestashop : Nginx - Redémarrage ---------------------------------------- 0.73s
+Prestashop - Vérifier la réponse HTTP ----------------------------------- 0.68s
+prestashop : Nginx - Démarrage du service nginx ------------------------- 0.61s
+prestashop : Nginx - Détermination de l'emplacement du socket PHP FPM --- 0.57s
+prestashop : Prestashop - Suppression de la page index.html par défaut de nginx --- 0.56s
+Prestashop - Vérifier si le fichier index.php existe -------------------- 0.43s
+Prestashop - Vérifier si le répertoire d'installation de PrestaShop existe --- 0.43s
+prestashop : Prestashop - Création du répertoire d'installation --------- 0.42s
+prestashop : Prestashop - Extraction de l'archive dans le répertoire d'installation --- 0.10s
+prestashop : include_tasks ---------------------------------------------- 0.03s
+Prestashop - Affirmer que index.php existe ------------------------------ 0.03s
+Prestashop - Afficher le résultat de la vérification de l'installation de PrestaShop --- 0.03s
+Prestashop - Vérifier que la page PrestaShop répond --------------------- 0.03s

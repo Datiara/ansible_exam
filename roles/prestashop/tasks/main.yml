@@ -1,0 +1,67 @@
+---
+# tasks file for prestashop
+- name: Prestashop - Installation de php
+  apt:
+    pkg:
+      [
+        "php-fpm",
+        "php-mysql",
+        "php-curl",
+        "php-gd",
+        "php-mbstring",
+        "php-xml",
+        "php-zip",
+        "php-intl",
+      ]
+    update_cache: yes
+    cache_valid_time: 86400
+    state: present
+
+- name: Prestashop - Installation de nginx
+  apt:
+    pkg: nginx
+    update_cache: yes
+    cache_valid_time: 86400
+    state: present
+  when: prestashop_webserver == "nginx"
+
+- name: Prestashop - Suppression de la page index.html par défaut de nginx
+  file:
+    path: /var/www/html/index.html
+    state: absent
+
+- name: Prestashop - Création du répertoire d'installation
+  file:
+    path: "{{ prestashop_install_dir }}"
+    state: directory
+    mode: 0755
+    owner: www-data
+    group: www-data
+
+- name: Prestashop - Installation de unzip
+  apt:
+    name: unzip
+    state: present
+    update_cache: yes
+
+# J'ai mis le zip de Prestashop en dur dans le dossier files/.
+# En vrai j'aurais bien voulu le télécharger direct dans le playbook,
+# mais sur le site officiel faut donner son email + une raison pour récupérer le zip,
+# donc j'ai pas trouvé comment le faire en automatique.
+# Du coup je l'ai téléchargé à la main une bonne fois pour toutes, comme ça le déploiement marche partout, même sans internet.
+- name: Prestashop - Extraction de l'archive dans le répertoire d'installation
+  unarchive:
+    creates: "{{ prestashop_install_dir }}/index.php"
+    src: "{{ prestashop_filename }}"
+    dest: "{{ prestashop_install_dir }}"
+
+- name: Prestashop - Attribution des droits à www-data sur le répertoire d'installation
+  file:
+    path: "{{ prestashop_install_dir }}"
+    state: directory
+    recurse: true
+    owner: www-data
+    group: www-data
+
+- include_tasks: nginx.yaml
+  when: prestashop_webserver == "nginx"

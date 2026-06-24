@@ -1,0 +1,7 @@
+---
+# defaults file for mysql
+root_db_user: root
+# Valeur chiffrée via Ansible Vault (voir group_vars/all.yaml -> vault_root_db_password)
+root_db_password: "{{ vault_root_db_password }}"
+
+

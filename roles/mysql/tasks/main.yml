@@ -1,0 +1,62 @@
+---
+# tasks file for mysql
+- name: MySQL - Installation de mysql-server
+  apt:
+    pkg: mysql-server
+    update_cache: yes
+    cache_valid_time: 86400
+    state: present
+  when: ansible_facts["distribution"] == 'Ubuntu'
+
+- name: MySQL - Démarrer MySQL
+  service:
+    name: mysql
+    state: started
+
+- name: MySQL - Installation des dépendances
+  apt:
+    pkg: ["php-mysql", "python3-pymysql"]
+    update_cache: yes
+    cache_valid_time: 86400
+    state: present
+
+- name: MySQL - Tester la connexion root avec mot de passe
+  community.mysql.mysql_info:
+    login_user: "{{ root_db_user }}"
+    login_password: "{{ root_db_password }}"
+  register: mysql_root_password_check
+  ignore_errors: true
+  no_log: true
+
+- name: MySQL - Initialiser le mot de passe root si nécessaire
+  community.mysql.mysql_user:
+    name: "{{ root_db_user }}"
+    host: localhost
+    plugin: caching_sha2_password
+    plugin_auth_string: "{{ root_db_password }}"
+    priv: "*.*:ALL,GRANT"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+  when: mysql_root_password_check is failed
+  no_log: true
+
+- name: MySQL - Création de la base de données prestashop
+  community.mysql.mysql_db:
+    name: "{{ prestashop_db_name }}"
+    state: present
+    login_user: "{{ root_db_user }}"
+    login_password: "{{ root_db_password }}"
+
+- name: MySQL - Création d'un utilisateur prestashop avec droits sur la base prestashop
+  community.mysql.mysql_user:
+    name: "{{ prestashop_db_user }}"
+    host: localhost
+    plugin: caching_sha2_password
+    plugin_auth_string: "{{ prestashop_db_password }}"
+    priv: "{{ prestashop_db_name }}.*:ALL"
+    state: present
+    login_user: "{{ root_db_user }}"
+    login_password: "{{ root_db_password }}"
+    # Ne réapplique le mot de passe qu'à la création -> tâche idempotente (ok au lieu de changed)
+    update_password: on_create
+

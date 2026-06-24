@@ -1,0 +1,28 @@
+---
+- name: Nginx - Détermination de l'emplacement du socket PHP FPM
+  shell: dpkg -l | grep php-fpm  | awk '{print $3}' | grep -o '[0-9]\.[0-9]' | head -n 1
+  register: "php_ver"
+  changed_when: false
+
+- name: Nginx - Démarrage du service php{{ php_ver.stdout }}
+  service:
+    name: "php{{ php_ver.stdout }}-fpm"
+    state: started
+
+- name: Nginx - Démarrage du service nginx
+  service:
+    name: "nginx"
+    state: started
+
+- name: Nginx - Copie le fichier de configuration de l'hôte virtuel
+  template:
+    src: "nginx-vhost.j2"
+    dest: "/etc/nginx/conf.d/prestashop.conf"
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Nginx - Redémarrage
+  service:
+    name: "nginx"
+    state: restarted

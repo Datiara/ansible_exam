@@ -1,0 +1,20 @@
+# Clés SSH / secrets — ne JAMAIS livrer
+*.pem
+*.key
+.vault_pass
+vault_pass.txt
+
+# Fichiers d'environnement réels — utiliser les .template comme modèle
+group_vars/all.yaml
+host_vars/serveurproduction1.liora.fr.yaml
+
+# Archive PrestaShop (~118 Mo > limite GitHub 100 Mo) — voir roles/prestashop/README.md
+roles/prestashop/files/*.zip
+
+# Artefacts Windows/WSL
+*Zone.Identifier
+
+# Divers Ansible / Python
+*.retry
+__pycache__/
+*.pyc

@@ -1,0 +1,23 @@
+galaxy_info:
+  author: Nathalie Iara Avril
+  description: >-
+    Installe nginx + PHP-FPM et déploie une boutique PrestaShop, avec
+    configuration du virtual host. À utiliser après le rôle mysql.
+  company: Liora
+  license: MIT
+  min_ansible_version: "2.15"
+
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+
+  galaxy_tags:
+    - prestashop
+    - ecommerce
+    - nginx
+    - php
+    - webserver
+
+dependencies: []

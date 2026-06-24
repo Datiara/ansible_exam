@@ -1,0 +1,14 @@
+---
+# ============================================================================
+# MODÈLE — variables spécifiques à la machine cible
+# ----------------------------------------------------------------------------
+# Le vrai fichier `host_vars/serveurproduction1.liora.fr.yaml` est exclu du
+# dépôt (voir .gitignore) car il contient l'adresse réelle du serveur.
+#
+# Mise en route :
+#   cp host_vars/serveurproduction1.liora.fr.yaml.template \
+#      host_vars/serveurproduction1.liora.fr.yaml
+#   puis remplacer la valeur ci-dessous par l'IP/FQDN réel de la cible.
+# ============================================================================
+
+ansible_host: "<IP_OU_FQDN_DE_LA_CIBLE>"

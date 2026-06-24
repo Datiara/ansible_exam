@@ -1,0 +1,17 @@
+---
+# ============================================================================
+# MODÈLE — secrets gérés par Ansible Vault
+# ----------------------------------------------------------------------------
+# Le vrai fichier `group_vars/all.yaml` est volontairement EXCLU du dépôt
+# (voir .gitignore) car il contient les secrets chiffrés.
+#
+# Mise en route :
+#   1. cp group_vars/all.yaml.template group_vars/all.yaml
+#   2. Renseigner les valeurs ci-dessous.
+#   3. Chiffrer le fichier réel :  ansible-vault encrypt group_vars/all.yaml
+#   4. Lancer les playbooks avec :  --ask-vault-pass
+# ============================================================================
+
+vault_become_pass: "CHANGEME_mot_de_passe_sudo"
+vault_root_db_password: "CHANGEME_mot_de_passe_root_mysql"
+vault_prestashop_db_password: "CHANGEME_mot_de_passe_utilisateur_prestashop"

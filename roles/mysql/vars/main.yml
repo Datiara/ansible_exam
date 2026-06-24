@@ -1,0 +1,6 @@
+---
+# vars file for mysql
+prestashop_db_name: prestashop
+prestashop_db_user: prestashop_user
+# Valeur chiffrée via Ansible Vault (voir group_vars/all.yaml -> vault_prestashop_db_password)
+prestashop_db_password: "{{ vault_prestashop_db_password }}"

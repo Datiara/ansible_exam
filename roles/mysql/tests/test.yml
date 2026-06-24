@@ -1,0 +1,25 @@
+---
+- hosts: production
+  become: true
+  roles:
+    - mysql
+
+  tasks:
+    - name: MySQL - Vérifier si le service MySQL est en cours d'exécution
+      ansible.builtin.systemd:
+        name: mysql
+        state: started
+      register: mysql_service
+
+    - name: MySQL - Afficher le statut du service MySQL
+      debug:
+        msg: "MySQL est en cours d'exécution : {{ mysql_service.status.ActiveState == 'active' }}"
+
+    - name: MySQL - Vérifier si la base de données PrestaShop existe
+      ansible.builtin.command: "mysql -u {{ root_db_user }} -p{{ root_db_password }} -e 'SHOW DATABASES LIKE \"{{ prestashop_db_name }}\";'"
+      register: mysql_db_check
+
+    - name: MySQL - Afficher le résultat de la vérification de la base de données PrestaShop
+      debug:
+        msg: "La base de données PrestaShop existe : {{ mysql_db_check.stdout_lines[1] is defined and mysql_db_check.stdout_lines[1] == prestashop_db_name }}"  
+

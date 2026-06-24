@@ -1,0 +1,8 @@
+---
+# defaults file for prestashop
+prestashop_filename: prestashop_edition_basic_version_9.1.4-5.0.zip
+prestashop_install_dir: "/var/www/html/prestashop"
+
+#nginx
+prestashop_sitename: liora.fr
+prestashop_webserver: nginx

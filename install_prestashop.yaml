@@ -1,0 +1,5 @@
+- hosts: production
+  become: true
+  roles:
+    - mysql
+    - prestashop
